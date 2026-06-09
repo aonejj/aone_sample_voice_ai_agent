@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Agent</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 40px 16px; }
+    .container { width: 100%; max-width: 520px; }
+    h2 { text-align: center; margin-bottom: 20px; color: #333; }
+
+    #authPanel { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    #authPanel input { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    #authPanel .btn-row { display: flex; gap: 8px; }
+    #authPanel button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    #loginBtn  { background: #1976d2; color: #fff; }
+    #registerBtn { background: #e0e0e0; color: #333; }
+    #authError { color: red; font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+    #mainPanel { display: none; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    #topBar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    #userInfo { font-size: 14px; color: #555; }
+    #logoutBtn { background: none; border: 1px solid #ccc; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+
+    #modelRow { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    #modelRow label { font-size: 13px; color: #555; white-space: nowrap; }
+    #modelSelect { flex: 1; padding: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+
+    #statusBar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    #statusDot { width: 12px; height: 12px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
+    #statusText { font-size: 13px; color: #555; }
+
+    #chatLog {
+      width: 100%; height: 320px; overflow-y: auto;
+      border: 1px solid #e0e0e0; border-radius: 8px;
+      padding: 10px; background: #fafafa;
+      display: flex; flex-direction: column;
+      margin-bottom: 14px;
+    }
+    .log-entry { margin: 5px 0; padding: 8px 12px; border-radius: 8px; max-width: 75%; word-break: break-word; font-size: 14px; }
+    .user-msg { align-self: flex-start; background: #e0e0e0; color: #333; }
+    .ai-msg   { align-self: flex-end;   background: #bbdefb; color: #0d47a1; }
+    .sys-msg  { align-self: center; color: #999; font-size: 12px; font-style: italic; }
+
+    #btnRow { display: flex; gap: 8px; }
+    #connectBtn    { flex: 1; padding: 10px; background: #1976d2; color: #fff; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    #historyBtn    { padding: 10px 14px; background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; border-radius: 6px; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>🎙 Voice Agent</h2>
+
+  <div id="authPanel">
+    <input type="text"     id="usernameInput" placeholder="아이디" />
+    <input type="password" id="passwordInput" placeholder="비밀번호" />
+    <div class="btn-row">
+      <button id="loginBtn">로그인</button>
+      <button id="registerBtn">회원가입</button>
+    </div>
+    <div id="authError"></div>
+  </div>
+
+   <div id="mainPanel">
+    <div id="topBar">
+      <span id="userInfo"></span>
+      <button id="logoutBtn">로그아웃</button>
+    </div>
+
+    <div id="modelRow">
+      <label>LLM 모델:</label>
+      <select id="modelSelect">
+        <option value="qwen2.5:1.5b">qwen2.5:1.5b</option>
+        <option value="qwen2.5:3b">qwen2.5:3b</option>
+        <option value="llama3.2:1b">llama3.2:1b</option>
+        <option value="llama3.2:3b">llama3.2:3b</option>
+        <option value="gemma3:1b">gemma3:1b</option>
+      </select>
+    </div>
+
+    <div id="statusBar">
+      <div id="statusDot"></div>
+      <span id="statusText">disconnected</span>
+    </div>
+
+    <div id="chatLog"></div>
+
+    <div id="btnRow">
+      <button id="connectBtn">Agent Connect</button>
+      <button id="historyBtn">📋 대화 기록</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./dist/main.js"></script>
+</body>
+</html>
