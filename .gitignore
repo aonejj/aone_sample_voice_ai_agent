@@ -1,0 +1,16 @@
+# Python
+server/venv/
+server/__pycache__/
+server/src/__pycache__/
+server/*.db
+server/whisper_model_base/
+**/__pycache__/
+*.pyc
+ 
+# Node
+client/node_modules/
+client/dist/
+ 
+# 기타
+.DS_Store
+*.env
